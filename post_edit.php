@@ -85,10 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
  $html_content .= '<img src="' . $src . '"' . $width . $height . ' alt="">' . "\n";
  }
  }
+
+ $html_content .= '</main>' . "\n";
  $html_content .= '<footer class="gen-footer">' . "\n";
  $html_content .= '<p>' . nl2br(htmlspecialchars($block['text'] ?? '')) . '</p>' . "\n";
  $html_content .= '</footer>' . "\n";
- $html_content .= '</main>' . "\n";
  $html_content .= '</body>' . "\n";
  $html_content .= '</html>';
 

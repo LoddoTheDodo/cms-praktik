@@ -1,43 +1,69 @@
 /* Sidens tema */
 body.generated-page {
-    background-color: #ffffff !important;
-    color: #333333 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
     font-family: 'Courier New', monospace !important;
     font-size: 16px !important;
     line-height: 1.6;
     margin: 0;
-    padding: 20px;
+    padding: 0px;
 }
 
 body.generated-page main {
-    max-width: 800px;
     margin: 0 auto;
 }
 
 body.generated-page h1 {
-    color: #3b73ce !important;
+    color: #ffffff !important;
     font-size: 32px !important;
     margin-bottom: 20px;
 }
 
 body.generated-page h2 {
-    color: #3b73ce !important;
+    color: #ffffff !important;
     font-size: 24px !important;
     margin-bottom: 20px;
 }
 
 body.generated-page h3 {
-    color: #3b73ce !important;
+    color: #ffffff !important;
     font-size: 20px !important;
     margin-bottom: 20px;
 }
 
-body.generated-page footer {
-    background-color: pink !important;
-    margin-bottom: 0px;
+html, body.generated-page {
+    height: 100% !important;
+    margin: 0 !important;
 }
 
-body.generated-page img {
+body.generated-page {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+}
+
+body.generated-page main {
+    flex: 1 0 auto !important;
+    width: 100% !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+}
+
+body.generated-page footer {
+    width: 100% !important;
+    background-color: #812de8 !important;
+    color: #ffffff !important;
+    padding: 20px 0 !important;
+    margin-top: auto !important;
+}
+
+body.generated-page footer .footer-container {
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+}
+
+    body.generated-page img {
     max-width: 100%;
     height: auto;
     border-radius: 4px;
