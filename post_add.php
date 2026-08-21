@@ -31,9 +31,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
     }
 
-    // 4. Byg HTML-strukturen til .html-filen    
+    // 4. Hent navbaren fra pages/components/navbar.php
+    $navbar_path = __DIR__ . '/pages/components/navbar.php';
+    $navbar_content = '';
+    
+    if (file_exists($navbar_path)) {
+        ob_start();
+        include $navbar_path;
+        $navbar_content = ob_get_clean();
+    }
+
+    // Byg HTML-strukturen til .html-filen    
     $html_content = '<!DOCTYPE html>'."\n";
-    $html_content .= '<html lang="dk">'."\n";
+    $html_content .= '<html lang="da">'."\n";
     $html_content .= '<head>'."\n";
     $html_content .= '<meta charset="UTF-8">'."\n";
     $html_content .= '<meta name="viewport" content="width=device-width, initial-scale=1.0">'."\n";
@@ -41,6 +51,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $html_content .= '<link rel="stylesheet" href="custom_theme/styles.css?v='.time().'">'."\n";
     $html_content .= '</head>'."\n";
     $html_content .= '<body class="generated-page">'."\n";
+    
+    // Indsæt navbaren øverst på siden
+    $html_content .= $navbar_content . "\n";
+    
     $html_content .= '<main>'."\n";
 
     // Generer HTML fra blokke    
